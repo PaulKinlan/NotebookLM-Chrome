@@ -753,7 +753,7 @@ export async function getTransformConfig<T extends TransformationType>(
 
     if (savedConfigs && savedConfigs[type]) {
       // Merge saved config with defaults (saved values take precedence)
-      return { ...defaults, ...savedConfigs[type] } as TransformConfigMap[T]
+      return { ...defaults, ...savedConfigs[type] }
     }
   }
   catch (err) {
@@ -775,7 +775,7 @@ export async function saveTransformConfig<T extends TransformationType>(
     const savedConfigs = (result[STORAGE_KEY] as Partial<TransformConfigMap>) || {}
 
     // Merge with existing config for this type
-    savedConfigs[type] = { ...DEFAULT_CONFIGS[type], ...savedConfigs[type], ...config } as TransformConfigMap[T]
+    savedConfigs[type] = { ...DEFAULT_CONFIGS[type], ...savedConfigs[type], ...config }
 
     await chrome.storage.local.set({ [STORAGE_KEY]: savedConfigs })
   }

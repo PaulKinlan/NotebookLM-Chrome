@@ -192,9 +192,9 @@ const chromeMock = createChromeMock();
 (globalThis as unknown as { chrome: typeof chromeMock, browser: typeof chromeMock }).browser = chromeMock
 
 // Store names in the database (matching db.ts schema)
-const DB_STORES = ['notebooks', 'sources', 'chatMessages', 'chatEvents', 'transformations', 'settings', 'responseCache', 'summaries', 'providerConfigs', 'toolResults', 'approvalRequests'] as const
+const DB_STORES = ['notebooks', 'sources', 'chatMessages', 'chatEvents', 'transformations', 'settings', 'responseCache', 'summaries', 'providerConfigs', 'toolResults', 'approvalRequests', 'backgroundTransforms'] as const
 const DB_NAME = 'notebooklm-chrome'
-const DB_VERSION = 6
+const DB_VERSION = 7
 
 // Global reference to the test database for clearing
 let testDB: IDBDatabase | null = null
@@ -280,6 +280,14 @@ beforeAll(async () => {
       if (!db.objectStoreNames.contains('approvalRequests')) {
         const approvalStore = db.createObjectStore('approvalRequests', { keyPath: 'key' })
         approvalStore.createIndex('status', 'status', { unique: false })
+      }
+
+      // Background transforms (for transforms running in service worker)
+      if (!db.objectStoreNames.contains('backgroundTransforms')) {
+        const bgTransformsStore = db.createObjectStore('backgroundTransforms', { keyPath: 'id' })
+        bgTransformsStore.createIndex('notebookId', 'notebookId', { unique: false })
+        bgTransformsStore.createIndex('status', 'status', { unique: false })
+        bgTransformsStore.createIndex('createdAt', 'createdAt', { unique: false })
       }
     }
 
