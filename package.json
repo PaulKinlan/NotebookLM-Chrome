@@ -41,7 +41,7 @@
     "@openrouter/ai-sdk-provider": "^2.10.0",
     "@preact/signals": "^2.11.4",
     "ai": "^6.0.325",
-    "dompurify": "^3.4.17",
+    "dompurify": "^3.5.0",
     "marked": "^17.0.6",
     "preact": "^10.29.8",
     "turndown": "^7.2.5"
