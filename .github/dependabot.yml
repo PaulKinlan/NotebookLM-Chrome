@@ -14,7 +14,8 @@ updates:
       - "npm"
     versioning-strategy: "increase"
     groups:
-      dependencies:
+      minor-patch:
+        update-types: ["minor", "patch"]
         patterns:
           - "*"
 

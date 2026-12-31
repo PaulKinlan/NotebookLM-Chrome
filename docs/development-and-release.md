@@ -4,7 +4,7 @@ Guide to developing, testing, packaging, and releasing FolioLM. For contributor 
 
 ## Prerequisites & Local Setup
 
-- **Node.js 22+** (matches CI in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)) and npm
+- **Node.js 22.14+** (matches CI in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)) and npm
 - **Google Chrome 140+** (Manifest V3 target)
 
 ```bash
@@ -47,6 +47,7 @@ For hot-reload UI development, run `npm run dev` (Vite HMR on `localhost:5173`) 
 
 - **Unit & Integration Tests (`vitest.config.ts`)**: Configured with `jsdom`, global setup in `src/test/setup.ts`, and `fake-indexeddb` for testing IndexedDB storage, hooks, services, provider registry, themes, and tool permissions without launching Chrome.
 - **E2E Tests (`tests/e2e/`)**: Uses Puppeteer against a built `dist/` bundle (`chat.e2e.test.ts`, `onboarding.e2e.test.ts`, `sidepanel.e2e.test.ts`, `tool-permissions.e2e.test.ts`, `user-flow.e2e.test.ts`).
+  - Headless Chrome is the default. Chat tests check the submitted question and provider error in the transcript. Source fixtures open the existing IndexedDB schema without creating or migrating it.
 
 ## Git Hooks & Commit Conventions
 

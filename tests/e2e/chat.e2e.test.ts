@@ -136,35 +136,37 @@ describe('Chat', () => {
   });
 
   describe('Chat Status', () => {
-    it('should show chat status message', async () => {
+    it('shows the submitted question in chat history', async () => {
       const page = await getSidepanelPage(browser);
-
-      await page.click('[data-tab="chat"]');
-      await waitForElement(page, '#chat-status');
-
-      const chatStatus = await page.$('#chat-status');
-      expect(chatStatus).toBeTruthy();
-    });
-
-    it('should update status while processing', async () => {
-      const page = await getSidepanelPage(browser);
-
       await page.click('[data-tab="chat"]');
       await waitForElement(page, '#query-input');
 
-      // Send a message
+      const question = 'Which sources are available?';
+      await page.type('#query-input', question);
+      await page.click('#query-btn');
+      await page.waitForFunction((text) =>
+        Array.from(document.querySelectorAll('#chat-messages .user')).at(-1)?.textContent?.includes(text),
+      {}, question);
+      const questions = await page.$$eval('#chat-messages .user .chat-message-content',
+        nodes => nodes.map(node => node.textContent?.trim()));
+      expect(questions.at(-1)).toBe(question);
+    });
+
+    it('reports a new error in chat when no AI provider is configured', async () => {
+      const page = await getSidepanelPage(browser);
+      await page.click('[data-tab="chat"]');
+      await waitForElement(page, '#query-input');
+
+      const selector = '#chat-messages .assistant .chat-message-content';
+      const before = await page.$$eval(selector, nodes => nodes.length);
       await page.type('#query-input', 'Test query');
       await page.click('#query-btn');
 
-      // Check that status changes (may say "Preparing..." or show error)
-      await new Promise(resolve => setTimeout(resolve, 500));
-
-      const updatedStatus = await page.$eval('#chat-status',
-        (el) => el.textContent
-      );
-
-      // Status should have changed or show some feedback
-      expect(updatedStatus).toBeTruthy();
+      await page.waitForFunction((query, count) =>
+        Array.from(document.querySelectorAll(query)).slice(count).some(node => node.textContent?.trim()),
+      {}, selector, before);
+      const response = await page.$$eval(selector, nodes => nodes.at(-1)?.textContent);
+      expect(response).toContain('Sorry, I encountered an error:');
     });
   });
 });
