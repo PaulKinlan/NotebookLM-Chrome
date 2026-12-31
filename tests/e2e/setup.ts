@@ -38,9 +38,7 @@ export async function launchWithExtension(): Promise<Browser> {
   await cleanupProfile();
 
   const browser = await puppeteer.launch({
-    // Use "new" headless mode for better compatibility with extensions
-    // Fall back to false if HEADED is explicitly set
-    headless: (isHeaded ? false : 'new') as boolean,
+    headless: !isHeaded,
     userDataDir: PROFILE_DIR,
     args: [
       `--disable-extensions-except=${EXTENSION_PATH}`,

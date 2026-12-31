@@ -65,7 +65,7 @@ describe('User Flow', () => {
           const sourceId = `source_${Date.now()}_${Math.random().toString(36).substring(2, 11)}`;
 
           // Open IndexedDB and add the source
-          const request = indexedDB.open('notebooklm-chrome', 6);
+          const request = indexedDB.open('notebooklm-chrome');
 
           request.onerror = () => reject(request.error);
           request.onsuccess = () => {
@@ -93,14 +93,8 @@ describe('User Flow', () => {
             };
           };
 
-          request.onupgradeneeded = () => {
-            // Database should already exist at this version
-            const db = request.result;
-            if (!db.objectStoreNames.contains('sources')) {
-              const sourcesStore = db.createObjectStore('sources', { keyPath: 'id' });
-              sourcesStore.createIndex('notebookId', 'notebookId', { unique: false });
-            }
-          };
+          // Only the extension should create or migrate the database.
+          request.onupgradeneeded = () => request.transaction?.abort();
         });
       }, notebookId);
 
