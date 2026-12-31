@@ -266,5 +266,6 @@ Messages defined in `MessageType` (`src/types/ui.ts`):
 - **UI Framework**: [Preact](https://preactjs.com/) + `@preact/signals`
 - **Build**: Vite 7 + [@crxjs/vite-plugin](https://crxjs.dev/vite-plugin) (`modulePreload: false`)
 - **AI**: [Vercel AI SDK](https://sdk.vercel.ai/docs) (`ai` v6) with `@ai-sdk/anthropic`, `@ai-sdk/openai`, `@ai-sdk/google`, `@ai-sdk/groq`, `@ai-sdk/huggingface`, `@ai-sdk/openai-compatible`, `@openrouter/ai-sdk-provider`, and `@built-in-ai/core`
+  - OpenRouter 2 and built-in AI 3 both require `ai` 6. Check both peer ranges before upgrading the SDK; do not override them.
 - **Extraction & Markdown**: [@mozilla/readability](https://github.com/mozilla/readability), [Turndown](https://github.com/mixmark-io/turndown), [marked](https://github.com/markedjs/marked)
 - **Sanitization**: [DOMPurify](https://github.com/cure53/DOMPurify)

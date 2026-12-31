@@ -18,7 +18,7 @@ A Chrome Manifest V3 research companion (targeting **Chrome 140+**) that collect
 
 ## Quick Start
 
-**Prerequisites**: Node.js 22+ and Google Chrome 140+.
+**Prerequisites**: Node.js 22.14+ (CI uses Node 22) and Google Chrome 140+.
 
 ```bash
 npm install          # Install dependencies
@@ -137,6 +137,8 @@ Customize shortcuts anytime at `chrome://extensions/shortcuts`:
 | [Agent & Contributor Rules](AGENTS.md) | Chrome 140+ target rules, modern Web API requirements, type guards, and documentation maintenance checklist |
 
 ## Tech Stack
+
+Dependabot groups npm minor and patch updates. Review major upgrades separately, checking provider peer dependencies and the Node version used for releases.
 
 - **Platform & Language**: Chrome Manifest V3 targeting **Chrome 140+** (native ES2022+, no legacy polyfills), TypeScript (`strict: true`)
 - **UI & State**: [Preact](https://preactjs.com/), `@preact/signals`, custom hooks + service layer, native `BroadcastChannel` cross-context sync
